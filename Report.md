@@ -36,7 +36,7 @@ In order to recreate an Etch-a-Sketch with an FPGA board, we first had to determ
 ## VGA
 A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 10-bit value. The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. When x = 640, it then moves to back to x = 0 and down a row, y = 1. It continues that pattern until the entire display has been activated.
 
-The basic idea of our design is to have the 
+We referenced the Instructables project ["Snakes" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) as a reference to interface with our VGA monitor. 
 
 
 ## SRAM
@@ -46,3 +46,7 @@ The VGA monitor and adapter do not have built-in memory, therefore the data to a
 ## Keyboard
  
 ## Conclusion
+
+## Resources
+
+* VGA controller module from ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) by Daniel Lovegrove, Ian Sweetland, Kristjan Jacobson, and Roberto Alves
