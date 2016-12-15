@@ -1,1 +1,1 @@
-Welcome to the fpga_etchasketch wiki!
+The Etch-A-Sketch report can be found [here](https://github.com/MelissaBruno/fpga_etchasketch/wiki/Report).
