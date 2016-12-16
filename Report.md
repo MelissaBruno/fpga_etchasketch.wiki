@@ -11,7 +11,7 @@ Items used to create this project:
 * Quartus II software
 
 
-**To use our Etch-a-Sketch**: Use the keyboard keys W, A, S, D, to move the drawing pixel up, left, down, and right, respectively. Pressing the spacebar will clear the screen. The keys R, G, and B, will change the colors of the drawing pixel to red, green, or blue, respectively. Turning all three on creates a black pixel, or turning all three off will create a white pixel.
+**To use our Etch-a-Sketch**: Use the keyboard keys W, A, S, D, Q, E, Z, and C to move the drawing pixel up, left, down, right, , up and left, up and right, down and left, down and write respectively. Pressing the spacebar will clear the screen using the color that the drawing pixel currently is. This effectively sets the background color to the color of the drawing pixel. The keys R, G, and B, will change the colors of the drawing pixel to red, green, or blue, respectively. Turning all three on creates a black pixel, or turning all three off will create a white pixel. You can find the drawing pixel because it will be blinking between the color of the drawing pixel and the background color. If the drawing pixel is the same color as the background, the drawing pixel will blink grey.
 
 
 ## Background
@@ -27,14 +27,14 @@ In order to recreate an Etch-a-Sketch with an FPGA board, we first had to determ
 
 * Output a display on a VGA monitor. The display will consist of a solid background and a pixel that draws a line.
 
-* Allow the display to be controlled using user inputs from an SP/2 keyboard and use memory to store those inputs. By using the W, S, A, D keys, the user can specify which direction they would like the pixel to move, effectively drawing a line as it moves in that direction.
+* By using the W, S, A, D, Q, E, Z, and C keys, the user can specify which direction they would like the pixel to move, effectively drawing a line as it moves in that direction.
 
 * Space bar will be used to clear the screen while the pixel remains at the coordinates it was last at.
 
 * Additional functionality is included by allowing the user to change colors of their pixel with the R, B, G keys.
 
 ## VGA
-A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 10-bit value. The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. When x = 640, it then moves to back to x = 0 and down a row, y = 1. It continues that pattern until the entire display has been activated.
+A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 8-bit value. The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. After x = 640, the vga starts horizontal front porch of the vga until x = 655. At x = 655 the horizontal sync starts then from x = 747 to x = 793 the horizontal back porch is going on. After x = 793, x is set back to 0 and y is incremented by 1. This goes on until y = 480 which is where the vertical front porch starts. From y = 490 to 492 the vertical sync occurs then the vertical back porch goes on until y = 525. After y = 525 and x = 793 both x and y are set back to 0 and the process starts all over again. This cycle of front porch, sync and back porch is important so that the VGA knows when to 
 
 We referenced the Instructables project ["Snakes" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) as a reference to interface with our VGA monitor. 
 
