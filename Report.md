@@ -52,9 +52,17 @@ From there, `sram_we = 0` and it begins writing out `sram_data`, sequentially ad
 Lastly, lines 241 to 274 are what blinks the cursor. If the VGA has reached the position of the cursor, the if/else statements first check to see if the cursor is moving. If it is not, it then it looks at the values of the cursor and background colors. If these two are the same, the color of the cursor will blink between the same color as the background and grey. If not, it will blink between the color of the background and the current RGB value of the cursor.
 
 ## Keyboard
+
+In order to allow the user to interact with our project we chose to use a PS2 keyboard for inputs. The PS2 keyboard has it's own clock and data line which it uses to send key codes to the FPGA. When you push a key down, the PS2 keyboard will send out a code, C. If you continue to hold down the key, the PS2 keyboard will continue to send the key code over and over again, C ... C ... C. Once you release the key, the PS2 keyboard will normally send out the code F0 then the key code of the key pressed one last time, F0 C. The PS2 keyboard will send out additional codes along with F0 before the final code if certain special keys are pressed. These special keys are  not used in this project. The PS2 keyboard's clock will only run when it is sending data and the data should be read on the negedge of the clock. The data comes in the form starting bit of 0, 8 bit code, odd parity bit, and ending bit of 1. Because of certain errors that can occur it is important that if a full 11 bits are not received a certain time after receiving the first bit, you drop all bits received and restart the process of receiving a signal. In order to do this timing aspect the module must be run off of the FPGA's clock rather than the PS2 clock because the PS2 clock is not always running. In the always loop run by the FPGA's clock you can test for when the negedge of the PS2's clock occurs. this is possible because the FPGA's 50 MHz clock is a lot faster than a PS2's clock which only goes up to 16.7 kHz. 
  
+We referenced the post [PS2-Keyboard with Verilog...](http://www.alteraforum.com/forum/showthread.php?t=46549) to interface with our PS2 keyboard. 
+
 ## Conclusion
+
+
 
 ## Resources
 
 * VGA controller module from ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) by Daniel Lovegrove, Ian Sweetland, Kristjan Jacobson, and Roberto Alves
+
+* Keyboard module from [PS2-Keyboard with Verilog...](http://www.alteraforum.com/forum/showthread.php?t=46549) by funkheld
