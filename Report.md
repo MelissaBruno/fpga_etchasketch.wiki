@@ -32,14 +32,21 @@ In order to recreate an Etch-a-Sketch with an FPGA board, we first had to determ
 * Additional functionality is included by allowing the user to change colors of their pixel with the R, B, G keys. Pressing space bar will clear the screen and simultaneously set the color of the background to whatever values of R, B, G are selected.
 
 ## VGA
-A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 8-bit value. The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. After x = 640, the vga starts horizontal front porch of the vga until x = 655. At x = 655 the horizontal sync starts then from x = 747 to x = 793 the horizontal back porch is going on. After x = 793, x is set back to 0 and y is incremented by 1. This goes on until y = 480 which is where the vertical front porch starts. From y = 490 to 492 the vertical sync occurs then the vertical back porch goes on until y = 525. After y = 525 and x = 793 both x and y are set back to 0 and the process starts all over again. This cycle of front porch, sync and back porch is important so that the VGA knows when to 
+A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 8-bit value. The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. After x = 640, the vga starts horizontal front porch of the vga until x = 655. At x = 655 the horizontal sync starts from x = 747 to x = 793 the horizontal back porch is going on. After x = 793, x is set back to 0 and y is incremented by 1. This goes on until y = 480 which is where the vertical front porch starts. From y = 490 to 492 the vertical sync occurs then the vertical back porch goes on until y = 525. After y = 525 and x = 793 both x and y are set back to 0 and the process starts all over again. This cycle of front porch, sync and back porch is important so that the VGA knows when to 
 
 We referenced the Instructables project ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) as a reference to interface with our VGA monitor. 
 
 
 ## SRAM
 
-The VGA monitor and adapter do not have built-in memory, therefore the data to activate pixels on the screen will not be stored. To achieve a stable image, we used a SRAM to write and update this information and continuously send it back to the VGA monitor.
+The VGA monitor and adapter do not have built-in memory, therefore the data to activate pixels on the screen will not be stored. To achieve a stable image, we used a SRAM to write and update this information and continuously send it back to the VGA monitor. `xCount` and `yCount` are the x and y pixels of the VGA, and the xy-coordinates of the cursor pixel are `writex` and `writey`.
+
+The first requirement we needed to include was a reset on our FPGA board. Lines 137-152 will set all of the pixels on the screen to black if `resetram` is high, while setting the location of the cursor to where it was originally at.
+
+To avoid the cursor moving without each location being written to the SRAM (creating spaces), 
+
+Lines 163-200 adjust the location of the pixel based on `direction` set from our keyboard inputs while defining the boundaries of our screen. If the VGA has reached the location of the cursor, look at the value of `direction`. If the cursor can move in that direction, add (or subract) 1 from `writex` or `writey`.
+
 
 ## Keyboard
  
