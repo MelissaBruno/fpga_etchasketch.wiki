@@ -47,4 +47,4 @@ The VGA monitor and adapter do not have built-in memory, therefore the data to a
 
 ## Resources
 
-* VGA controller module from ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) by Daniel Lovegrove, Ian Sweetland, Kristjan Jacobson, and Roberto Alves
+* VGA controller module from ["Snakes" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) by Daniel Lovegrove, Ian Sweetland, Kristjan Jacobson, and Roberto Alves
