@@ -49,6 +49,7 @@ Lines 163-200 adjust the location of the pixel based on `direction` set from our
 
 From there, `sram_we = 0` and it begins writing out `sram_data`, sequentially adding new values of `writex` and `writey` to `sram_addr` to account for the cursor position.
 
+Lastly, lines 241 to 274 are what blinks the cursor. If the VGA has reached the position of the cursor, the if/else statements first check to see if the cursor is moving. If it is not, it then it looks at the values of the cursor and background colors. If these two are the same, the color of the cursor will blink between the same color as the background and grey. If not, it will blink between the color of the background and the current RGB value of the cursor.
 
 ## Keyboard
  
