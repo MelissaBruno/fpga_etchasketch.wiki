@@ -39,17 +39,15 @@ We referenced the Instructables project ["Snake" on an FPGA](http://www.instruct
 
 ## SRAM
 
-The VGA monitor and adapter do not have built-in memory, therefore the data to activate pixels on the screen will not be stored. To achieve a stable image, we used a SRAM to write and update this information and continuously send it back to the VGA monitor. `xCount` and `yCount` are the x and y pixels of the VGA, and the xy-coordinates of the cursor pixel are `writex` and `writey`.
+The VGA monitor and adapter do not have built-in memory, therefore the data to activate pixels on the screen will not be stored. To achieve a stable image, we used a SRAM to write and update this information and continuously send it back to the VGA monitor. xCount and yCount are the x and y pixels of the VGA, and the xy-coordinates of the cursor pixel are writex and writey.
 
-The first requirement we needed to include was a ram reset. Lines 137-152 will set all of the pixels on the screen to black if `resetram` is high, while setting the location of the cursor to where it was originally at.
+The first requirement we needed to include was a ram reset. Lines 137-152 will set all of the pixels on the screen to black if resetram is high, while setting the location of the cursor to where it was originally at.
 
-Lines 163-200 adjust the location of the pixel based on `direction` set from our keyboard inputs while defining the boundaries of our screen. If the VGA has reached the location of the cursor, look at the value of `direction`. If the cursor can move in that direction, add (or subract) 1 from `writex` or `writey`. If the space bar is pressed (`direction == 5`, the current cursor position is saved in `prev_writex` and `prev_writey', `resetram <= 1`, and the values of RBG for the background are set to the current RGB values of the cursor.
+To avoid the cursor moving without each location being written to the SRAM (creating spaces),the cursor does not move until xCount equals writex and yCount equals writey and it has been at least 2000 clock cycles since the cursor last moved. Lines 163-200 adjust the location of the pixel based on direction set from our keyboard inputs while defining the boundaries of our screen. If the VGA has reached the location of the cursor, look at the value of direction. If the cursor can move in that direction, add (or subract) 1 from writex and/or writey. If the space bar is pressed (direction == 5), the current cursor position is saved in prev_writex and prev_writey',resetram <= 1`, and the values of R, G, and B for the background are set to the current R, G, and B values of the cursor.
 
-From there, `sram_we = 0` and it begins writing out `sram_data`, sequentially adding new values of `writex` and `writey` to `sram_addr` to account for the cursor position.
+From there, sram_we = 0 and it begins writing out sram_data, sequentially adding new values of writex and writey to sram_addr to account for the cursor position.
 
-Lastly, lines 241 to 274 are what blinks the cursor. If the VGA has reached the position of the cursor, the if/else statements first check to see if the cursor is moving. If it is not, it then it looks at the values of the cursor and background colors. If these two are the same, the color of the cursor will blink between the same color as the background and grey. If not, it will blink between the color of the background and the current RGB value of the cursor.
-
-To keep the cursor from moving with each clock cycle without each location being written to the SRAM (creating spaces), a delay is included in lines 156-161. When `write_wait = 1`, none of the code just discussed above will occur until `counter >= 2000'. When the cursor pixel is reached, it updates the cursor position if it needs to and starts the counter, ensuring that the color of the cursor is written to its new location.
+Lastly, lines 241 to 274 are what blinks the cursor and writes the R, G, and B value of the cursor to SRAM when xCount equals writex and yCount equals writey. If the VGA has reached the position of the cursor, the if/else statements first check to see if the cursor is moving. If it is not, it then it looks at the values of the cursor and background colors. If these two are the same, the color of the cursor will blink between the same color as the background and grey. If not, it will blink between the color of the background and the current RGB value of the cursor.
 
 ## Keyboard
 
