@@ -39,17 +39,17 @@ We referenced the Instructables project ["Snake" on an FPGA](http://www.instruct
 
 ## SRAM
 
-The VGA monitor and adapter do not have built-in memory, therefore the data to activate pixels on the screen will not be stored. To achieve a stable image, we used a SRAM to write and update this information and continuously send it back to the VGA monitor. xCount and yCount are the x and y pixels of the VGA, and the xy-coordinates of the cursor pixel are writex and writey.
+The VGA monitor and adapter do not have built-in memory, therefore the data to activate pixels on the screen will not be stored. To achieve a stable image, we used a SRAM to write and update this information and continuously send it back to the VGA monitor. `xCount` and `yCount` are the x and y pixels of the VGA, and the xy-coordinates of the cursor pixel are `writex` and `writey`.
 
-The first requirement we needed to include was a ram reset. Lines 137-152 will set all of the pixels on the screen to black if resetram is high, while setting the location of the cursor to where it was originally at.
+The first requirement we needed to include was a ram reset. Lines 137-152 will set all of the pixels on the screen to black if `resetram` is high, while setting the location of the cursor to where it was originally at.
 
-To avoid the cursor moving without each location being written to the SRAM (creating spaces),the cursor does not move until xCount equals writex and yCount equals writey and it has been at least 2000 clock cycles since the cursor last moved. Lines 163-200 adjust the location of the pixel based on direction set from our keyboard inputs while defining the boundaries of our screen. If the VGA has reached the location of the cursor, look at the value of direction. If the cursor can move in that direction, add (or subract) 1 from `writex` and/or `writey`. If the space bar is pressed (direction == 5), the current cursor position is saved in `prev_writex` and `prev_writey`, `resetram <= 1`, and the values of R, G, and B for the background are set to the current R, G, and B values of the cursor.
+To avoid the cursor moving without each location being written to the SRAM (creating spaces),the cursor does not move until `xCount` equals `writex` and `yCount` equals `writey` and it has been at least 2000 clock cycles since the cursor last moved. Lines 163-200 adjust the location of the pixel based on `direction` set from our keyboard inputs while defining the boundaries of our screen. If the VGA has reached the location of the cursor, look at the value of `direction`. If the cursor can move in that direction, add (or subract) 1 from `writex` and/or `writey`. If the space bar is pressed (`direction == 5`), the current cursor position is saved in `prev_writex` and `prev_writey`, `resetram <= 1`, and the values of R, G, and B for the background are set to the current R, G, and B values of the cursor.
 
-At line 229-239, when `resetram == 1` we select an SRAM address equal to the current cursor position (`writex` and `writey`) and set `sram_we = 0` to begin writing the background color to SRAM.
+At line 229-239, when `resetram == 1` we select an SRAM address equal to the current cursor position, `{writex,writey}`, set `sram_we = 0`, and set the SRAM data to the background color to begin writing the background color to SRAM.
 
 Lines 241 to 268 are what blinks the cursor and writes the R, G, and B value of the cursor to SRAM when `xCount` equals `writex` and `yCount` equals `writey`. If the VGA has reached the position of the cursor, the if/else statements first check to see if the cursor is moving. If it is not, it then it looks at the values of the cursor and background colors. If these two are the same, the color of the cursor will blink between the same color as the background and grey. If not, it will blink between the color of the background and the current RGB value of the cursor.
 
-When the SRAM is not being reset and the VGA is not at the position of the cursor, lines 270 to 276 set the SRAM adress to '{xCount,yCount}' and sets the VGA colors to the values from the SRAM data.
+When the SRAM is not being reset and the VGA is not at the position of the cursor, lines 270 to 276 set the SRAM adress to `{xCount,yCount}` and sets the VGA colors to the values from the SRAM data.
 
 ## Keyboard
 
